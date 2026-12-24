@@ -1,7 +1,7 @@
 {
   "name": "vaporsoft-site",
   "private": true,
-  "version": "1.15.0",
+  "version": "1.15.1",
   "type": "module",
   "engines": {
     "node": ">=22.12"
@@ -26,5 +26,11 @@
   "devDependencies": {
     "astro": "^7.3.2",
     "sharp": "^0.35.4"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
   }
 }
