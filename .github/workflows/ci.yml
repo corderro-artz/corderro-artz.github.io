@@ -87,6 +87,8 @@ jobs:
               exit 1
             fi
           done
+          cmp public/install/vapor.ps1 dist/install/vapor.ps1
+          cmp public/install/vapor.sh dist/install/vapor.sh
           echo "All expected pages present."
 
       - name: Verify the hosted manual was built

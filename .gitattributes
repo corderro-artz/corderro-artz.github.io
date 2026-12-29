@@ -1,0 +1,3 @@
+# Preserve the exact bytes and digests of the published Vapor installers.
+/public/install/vapor.ps1 -text
+/public/install/vapor.sh -text
