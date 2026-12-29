@@ -44,6 +44,24 @@ has something newer, the line says the page is updating.
 Locally, `npm run dev` and `npm run build` fetch once if there is no data yet;
 `npm run repos:fetch` refreshes it.
 
+## Vapor installer files
+
+`/install/vapor.ps1` and `/install/vapor.sh` serve byte-for-byte copies of the
+generated installers from [Vapor v0.4.0-alpha](https://github.com/corderro-artz/vapor/releases/tag/v0.4.0-alpha).
+Each script checks the release download against its embedded SHA-256 checksum.
+
+| Website file | Release asset | SHA-256 |
+| --- | --- | --- |
+| `public/install/vapor.ps1` | `install.ps1` | `04de10f47154efb231d444395e96e4d928dd421fb926681875bc182fde7f050e` |
+| `public/install/vapor.sh` | `install.sh` | `14c94a76b5b664b87fc1c801f0e5396d906eba7fd1ad735151be2b5d8b5afb7a` |
+
+After the owner publishes a new immutable Vapor release, download both
+installer assets from that exact release, verify their hashes against the
+release asset digests, and replace these two files and the provenance table in
+one PR. Do not copy the templates from `eng/install`. After the owner merges
+and Pages deploys, fetch both public URLs and verify their hashes again before
+recommending the new version.
+
 ## Brand assets
 
 Other repositories embed the brand marks from here, so `public/brand/` is a
