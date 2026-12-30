@@ -34,7 +34,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const OWNER = 'corderro-artz';
+const OWNER = 'vaporsoft-dev';
 const REPOS = ['akira', 'kata', 'nfty', 'crispr'];
 const ASSET_DIR = join(ROOT, 'public', 'repo-assets');
 const OUT = join(ROOT, 'src', 'data', 'repos.json');
@@ -344,8 +344,8 @@ writeFileSync(OUT, body + '\n');
 // The stamp is a digest of the content alone. The time of the fetch is kept out
 // of it, or every run would look like a change and the scheduled deploy could
 // never tell "nothing happened" from "something did". Every repository's
-// latest commit is in the content, so a change to NFTY's manual, which is built
-// from NFTY's default branch, changes the stamp too.
+// latest commit is in the content, so a change to a manual, which is built from
+// its project's default branch, changes the stamp too.
 const sync = {
   syncedAt: new Date().toISOString(),
   stamp: createHash('sha256').update(body).digest('hex').slice(0, 16)
