@@ -10,8 +10,8 @@ Static site for www.vaporsoft.dev — minimal landing page, product showcase, co
   console: brand assets, marks and palette
 - **/&lt;repo&gt;/** and **/&lt;repo&gt;/docs/** — A console per repository (akira, kata,
   nfty, crispr), rendered from data fetched from GitHub at build time (see
-  below); `/nfty/docs/` is instead the hosted MkDocs manual built by
-  `npm run docs:external`
+  below); `/akira/docs/` and `/nfty/docs/` are instead the hosted
+  MkDocs manuals built by `npm run docs:external`
 - **/components/** — Design system component reference (unlisted, `noindex`)
 - **/404.html** — Served by GitHub Pages for any unknown path
 
@@ -47,7 +47,7 @@ Locally, `npm run dev` and `npm run build` fetch once if there is no data yet;
 ## Vapor installer files
 
 `/install/vapor.ps1` and `/install/vapor.sh` serve byte-for-byte copies of the
-generated installers from [Vapor v0.4.0-alpha](https://github.com/corderro-artz/vapor/releases/tag/v0.4.0-alpha).
+generated installers from [Vapor v0.4.0-alpha](https://github.com/vaporsoft-dev/vapor/releases/tag/v0.4.0-alpha).
 Each script checks the release download against its embedded SHA-256 checksum.
 
 | Website file | Release asset | SHA-256 |
@@ -71,7 +71,7 @@ brands as `public/brand/<name>/`.
 Reference them from another repository by tracking `main`:
 
 ```
-https://raw.githubusercontent.com/corderro-artz/corderro-artz.github.io/main/public/brand/<name>/<name>-icon.svg
+https://raw.githubusercontent.com/vaporsoft-dev/vaporsoft-dev.github.io/main/public/brand/<name>/<name>-icon.svg
 ```
 
 or, where a served URL is needed (HTML email, for example):
@@ -80,10 +80,11 @@ or, where a served URL is needed (HTML email, for example):
 https://www.vaporsoft.dev/brand/<name>/<name>-icon.svg
 ```
 
-The `brand/` prefix is not cosmetic. This is a *user* Pages site, so a
-repository that publishes its own Pages site is served at `/<repo>/` and
-shadows any top-level directory of the same name — `/nfty/` and `/kata/`
-already do. Assets kept at the top level are silently unreachable, or worse,
+The `brand/` prefix is not cosmetic. This is the *organization's* Pages site, so
+a repository of `vaporsoft-dev` that publishes its own Pages site is served at
+`/<repo>/` and shadows any top-level directory of the same name — `/nfty/` and
+`/kata/` once did, and `/design-system/` and `/nfty-gallery/` are served that
+way today. Assets kept at the top level are silently unreachable, or worse,
 answered by the other site.
 
 ### Palette
@@ -118,8 +119,8 @@ npm install
 npm run dev
 ```
 
-`npm run docs:external` builds the hosted NFTY manual into `public/nfty/docs/`.
-It needs Python 3 and git on the path.
+`npm run docs:external` builds the hosted Akira and NFTY manuals into
+`public/akira/docs/` and `public/nfty/docs/`. It needs Python 3 and git on the path.
 
 ## Build
 

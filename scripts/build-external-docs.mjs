@@ -11,11 +11,14 @@
 // page at /nfty/ and puts the manual at /nfty/docs/, which is where every
 // project's documentation now lives.
 //
-// The output is not committed. NFTY's manual is 7.7 MB across 144 files with
-// content-hashed asset names, so committing it would rewrite most of those
+// The output is not committed. NFTY's manual alone is 7.7 MB across 144 files
+// with content-hashed asset names, so committing it would rewrite most of those
 // files on every docs change. It is rebuilt in CI instead, which is why this
-// script has to be cheap and deterministic: the toolchain is pinned by the
+// script has to be cheap and deterministic: the toolchain is pinned by each
 // project's own requirements file, not by anything here.
+//
+// A project listed here also needs its line in EXTERNAL_DOCS
+// (src/lib/repo-page.mjs), or its readme page claims the same address.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -25,17 +28,15 @@ import { platform, tmpdir } from 'node:os';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 /** Each entry is a project whose documentation is a site of its own. */
-const SITES = [
-  {
-    slug: 'nfty',
-    repo: 'https://github.com/corderro-artz/nfty.git',
-    // Paths inside the cloned repository.
-    requirements: 'docs/requirements.txt',
-    // MkDocs is given the destination explicitly so mkdocs.yml's own site_dir
-    // (which is gitignored in that repository) is irrelevant here.
-    build: (dest) => ['-m', 'mkdocs', 'build', '--strict', '--site-dir', dest]
-  }
-];
+const SITES = ['akira', 'nfty'].map((slug) => ({
+  slug,
+  repo: `https://github.com/vaporsoft-dev/${slug}.git`,
+  // Paths inside the cloned repository.
+  requirements: 'docs/requirements.txt',
+  // MkDocs is given the destination explicitly so mkdocs.yml's own site_dir
+  // (which is gitignored in that repository) is irrelevant here.
+  build: (dest) => ['-m', 'mkdocs', 'build', '--strict', '--site-dir', dest]
+}));
 
 const WORK = join(tmpdir(), 'vaporsoft-external-docs');
 const venvPython = (venv) =>

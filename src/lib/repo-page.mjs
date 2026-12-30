@@ -194,7 +194,7 @@ const people = (r) => r.contributors.filter((c) => !/\[bot\]$/.test(c.login));
    scripts/build-external-docs.mjs, so the console must not also claim the
    address: its Documentation tab keeps showing the readme but stops rewriting
    the URL, and points at the manual instead. */
-export const EXTERNAL_DOCS = { nfty: '/nfty/docs/' };
+export const EXTERNAL_DOCS = { akira: '/akira/docs/', nfty: '/nfty/docs/' };
 
 /* The ways out, each named. The rail used to be four square glyphs that said
    what they were only on hover, which a reader had to discover one at a time,
