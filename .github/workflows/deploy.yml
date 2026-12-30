@@ -103,12 +103,12 @@ jobs:
         if: steps.gate.outputs.changed == 'true'
         run: node scripts/check-palette.mjs
 
-      # The manual NFTY publishes is a site of its own, built here rather than
-      # in its own repository: a repository with its own GitHub Pages site
-      # reserves /<repo>/** on this one and redirects whatever this build
-      # emits, which is what used to shadow /nfty/. It goes into public/ and is
-      # never committed — 7.7 MB of content-hashed files that change wholesale
-      # on every docs edit.
+      # The manuals of Akira and NFTY are sites of their own, built here rather
+      # than in their own repositories: a repository with its own GitHub Pages
+      # site reserves /<repo>/** on this one and redirects whatever this build
+      # emits, which is what used to shadow /nfty/. They go into public/ and
+      # are never committed — megabytes of content-hashed files that change
+      # wholesale on every docs edit.
       - name: Set up Python for the external documentation
         if: steps.gate.outputs.changed == 'true'
         uses: actions/setup-python@v5

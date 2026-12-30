@@ -36,11 +36,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # The manual NFTY publishes is a site of its own, built here rather than
-      # in its own repository: a repository with its own GitHub Pages site
-      # reserves /<repo>/** on this one and redirects whatever this build
+      # The manuals of Akira and NFTY are sites of their own, built here rather
+      # than in their own repositories: a repository with its own GitHub Pages
+      # site reserves /<repo>/** on this one and redirects whatever this build
       # emits, which is what used to shadow /nfty/. Built into public/, never
-      # committed — it is 7.7 MB of content-hashed files.
+      # committed — they are megabytes of content-hashed files.
       - name: Set up Python for the external documentation
         uses: actions/setup-python@v5
         with:
@@ -91,9 +91,16 @@ jobs:
           cmp public/install/vapor.sh dist/install/vapor.sh
           echo "All expected pages present."
 
-      - name: Verify the hosted manual was built
+      - name: Verify the hosted manuals were built
+        # akira/docs/index.html alone proves nothing: the readme page has the
+        # same address when Akira is missing from EXTERNAL_DOCS. The pages under
+        # it exist only in the manual.
         run: |
           set -euo pipefail
+          for page in get-started guide/results platforms reference internals; do
+            test -s "dist/akira/docs/$page/index.html"
+          done
+          echo "Akira manual present: $(find dist/akira/docs -type f | wc -l) files."
           test -s dist/nfty/docs/index.html
           test -s dist/nfty/docs/assets/fonts/ibm-plex-nfty.zip
           echo "NFTY manual present: $(find dist/nfty/docs -type f | wc -l) files."
